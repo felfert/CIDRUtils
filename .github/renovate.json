@@ -2,5 +2,18 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+      {
+          "matchDatasources": ["maven"],
+          "registryUrls": ["{{ secrets.NEXUS_URL }}"]
+      }
+  ],
+  "hostRules": [
+      {
+          "matchHost": "{{ secrets.NEXUS_MATCHHOST }}",
+          "username": "renovate",
+          "password": "{{ secrets.NEXUS_PASSWORD }}"
+      }
   ]
 }
